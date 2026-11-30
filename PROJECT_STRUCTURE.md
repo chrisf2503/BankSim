@@ -467,3 +467,32 @@ Record decisions here as the implementation evolves:
 
 Keep this file updated whenever class names, function signatures,
 schemas, or responsibilities change.
+
+BankSimulator/
+│
+├── include/
+│   ├── BankAccount.h
+│   ├── Customer.h
+│   ├── CheckingAccount.h
+│   ├── SavingsAccount.h
+│   └── Transaction.h
+│
+├── src/
+│   ├── main.cpp
+│   ├── BankAccount.cpp
+│   ├── Customer.cpp
+│   ├── CheckingAccount.cpp
+│   ├── SavingsAccount.cpp
+│   └── Transaction.cpp
+│
+├── data/
+│   ├── accounts.csv
+│   ├── customers.csv
+│   └── transactions.csv
+│
+├── tests/
+│   └── BankAccountTests.cpp
+│
+├── CMakeLists.txt
+├── .gitignore
+└── README.md
