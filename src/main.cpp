@@ -9,7 +9,7 @@ void displayMenu();
 void handleMenu(BankAccount& account);
 
 int main() {
-
+    
     // Initialize application
     BankAccount account("100001");
 

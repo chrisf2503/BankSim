@@ -22,6 +22,7 @@ add_executable(BankSimulator
 
     # Banking classes
     src/BankAccount.cpp
+    src/
 )
 
 # Header directory

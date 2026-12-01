@@ -6,7 +6,7 @@
 #include <string>
 
 class BankAccount {
-private:
+protected:
     std::string accountNumber;
     std::int64_t balanceCents;
 

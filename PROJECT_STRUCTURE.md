@@ -71,7 +71,7 @@ private to controlled operations.
 
 ### `include/CheckingAccount.h` and `src/CheckingAccount.cpp` --- Checking account
 
-**Status:** Planned.
+**Status:** Inprogress.
 
 **Class:** `CheckingAccount : public BankAccount`
 
