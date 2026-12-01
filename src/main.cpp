@@ -33,12 +33,14 @@ int main() {
     {
         case 1:
             std::cout << "Creating new account...\n";
-
+            //Here we want to make a new Account with a unique acount number(non-exisiting account ID) and with a balance of $0.00
             break;
 
         case 2:
             std::cout << "Accessing existing account...\n";
-            
+            ExistingAccount();
+            //We want user to input there account number to see if it exisit or not, if it does then we will retrieve it
+            //not until user input a valid account number
             break;
 
         case -1:

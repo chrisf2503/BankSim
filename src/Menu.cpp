@@ -26,7 +26,7 @@ int showStartingMenu()
     while (choice == 0)
     {
         clear();
-
+      //mvprintw(x, y, "Some text"); Print "some text at the coordinate (x,y)"  
         mvprintw(2, 5, "BANKING SYSTEM");
         mvprintw(3, 5, "Select an option:");
 
@@ -50,7 +50,10 @@ int showStartingMenu()
         mvprintw(10, 5, "Press ESC to exit.");
 
         refresh();
+        //end of the highlighted Section
 
+        //Keyboard input sections
+        // Capture user input
         int input = getch();
 
         // Keyboard navigation
@@ -62,10 +65,12 @@ int showStartingMenu()
         {
             selection = 2;
         }
+        //Checks if user pressed Enter 
         else if (input == '\n' && selection != 0)
         {
             choice = selection;
         }
+        //end of Keyboard Section
 
         // Mouse interaction
         else if (input == KEY_MOUSE)
@@ -96,6 +101,7 @@ int showStartingMenu()
         }
 
         // Exit
+        //When user inputs esc == 27
         else if (input == 27)
         {
             choice = -1;
@@ -106,4 +112,32 @@ int showStartingMenu()
     endwin();
 
     return choice;
+}
+
+void ExistingAccount(){
+    char account[11] = {};
+
+    clear();
+    //Password implement later
+
+    mvprintw(2,5, "EXISTING ACCOUNT LOGIN");
+
+    mvprintw(5,5, "Account: ");
+    echo();
+    mvgetnstr(5,15,account, 11);
+
+    mvprintw(7,5,"ENTER");
+
+    refresh();
+    getch();
+
+    clear();
+
+    mvprintw(5,5, "Account was entered");
+
+    refresh();
+    
+    getch();
+    // Restore terminal
+    endwin();
 }

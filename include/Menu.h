@@ -1,6 +1,8 @@
 #ifndef MENU_H
 #define MENU_H
 
-int showStartingMenu();
+#include <string>
 
+int showStartingMenu();
+void ExistingAccount();
 #endif
