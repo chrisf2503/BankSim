@@ -5,6 +5,9 @@ BankAccount::BankAccount(const std::string& accountNumber)
     : accountNumber(accountNumber), balanceCents(0) {
 }
 
+BankAccount::BankAccount(const std::string& accountNumber, int64_t balanceCents):
+accountNumber(accountNumber), balanceCents(balanceCents){}
+
 bool BankAccount::deposit(std::int64_t amountCents) {
 
     if (amountCents <= 0) {

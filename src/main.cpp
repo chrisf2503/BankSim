@@ -1,28 +1,69 @@
 
 #include <iostream>
 #include <limits>
+#include <fstream>
+#include <map>
 
 #include "BankAccount.h"
+#include "Menu.h"
 
 // Function declarations
 void displayMenu();
 void handleMenu(BankAccount& account);
 
-int main() {
-    
+int main() {    
+    std::fstream fio;
+    fio.open("./records/BankAccountRecords.txt", std::ios::in | std::ios::out);
+    if(!fio.is_open()){
+        std::cout << "file doesnt exist" << std::endl;
+    }
+    std::string account_num;
+    getline(fio, account_num);
+    getline(fio, account_num);
+
+    int64_t balance;
+    std::map<std::string, BankAccount> account_list;
+    while(fio >> account_num >> balance){
+        account_list.emplace(account_num,  BankAccount(account_num, balance));
+    }
+
+    int selection = showStartingMenu();
+
+    switch (selection)
+    {
+        case 1:
+            std::cout << "Creating new account...\n";
+
+            break;
+
+        case 2:
+            std::cout << "Accessing existing account...\n";
+            
+            break;
+
+        case -1:
+            std::cout << "Exiting application...\n";
+            break;
+    }
+
+    //continue from trying to get valid user input 
+    // for(auto record: account_list){
+    //     std::cout << record.first << " " << "$" << record.second.getBalanceCents() / 100 << std::endl;
+    // }
+
     // Initialize application
-    BankAccount account("100001");
+    // BankAccount account("100001");
 
-    std::cout << "================================\n";
-    std::cout << "       BANK SIMULATOR\n";
-    std::cout << "================================\n";
+    // std::cout << "================================\n";
+    // std::cout << "       BANK SIMULATOR\n";
+    // std::cout << "================================\n";
 
-    // Start application
-    handleMenu(account);
+    // // Start application
+    // handleMenu(account);
 
-    std::cout << "\nThank you for using Bank Simulator!\n";
+    // std::cout << "\nThank you for using Bank Simulator!\n";
 
-    return 0;
+    // return 0;
 }
 
 // Display banking menu

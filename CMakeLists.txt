@@ -15,6 +15,9 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Find ncurses
+find_package(Curses REQUIRED)
+
 # Executable
 add_executable(BankSimulator
 
@@ -22,13 +25,23 @@ add_executable(BankSimulator
 
     # Banking classes
     src/BankAccount.cpp
-    src/
+    src/CheckingAccount.cpp
+
+    # User interface
+    src/Menu.cpp
 )
 
-# Header directory
+# Header directories
 target_include_directories(BankSimulator
     PRIVATE
         ${PROJECT_SOURCE_DIR}/include
+        ${CURSES_INCLUDE_DIRS}
+)
+
+# Link ncurses
+target_link_libraries(BankSimulator
+    PRIVATE
+        ${CURSES_LIBRARIES}
 )
 
 # Compiler warnings

@@ -13,6 +13,7 @@ protected:
 public:
     // Constructor
     explicit BankAccount(const std::string& accountNumber);
+    explicit BankAccount(const std::string& accountNumber, int64_t balanceCents);
 
     // Banking operations
     bool deposit(std::int64_t amountCents);
