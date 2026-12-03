@@ -114,54 +114,125 @@ int showStartingMenu()
     return choice;
 }
 //ExistingAccount(const std::vector<string> & accounts)
-int ExistingAccount(){
+
+int ExistingAccount() {
     initscr();
-    //make account and password into pairs
-    char account[12] = {};
-    std::string account_id;
-    char display_message[30] = "";
-    char password[30] = "";
-    std::string message = "Enter valid Account ID";
+    keypad(stdscr, TRUE);
+    noecho();
+    curs_set(1);
+
+    int selection = 1;
+
+    std::string account;
+    std::string password;
+    std::string censor;
     bool ifexit = false;
-    // int input;
-    //int key;
-    
-    while(!ifexit){
+    bool esc = false;
+    while (!ifexit) {
 
         clear();
-        mvprintw(0,0, "EXIT");
-        mvprintw(2,5, "%s",display_message);
-        mvprintw(5,5,"LOGIN SCREEN");
-        //We want to be able to shift up and down so user can go back to account id 
-        mvprintw(7,5, "Account ID: ");
-        mvprintw(8,5, "Password: ");
-        mvprintw(10,5, "Press Enter");
+
+        mvprintw(0, 0, "Press ESC to exit");
+        mvprintw(5, 5, "LOGIN SCREEN");
+
+        // Account field
+        if (selection == 1)
+            attron(A_REVERSE);
+
+        mvprintw(7, 5, "Account ID: %-20s", account.c_str());
+
+        if (selection == 1)
+            attroff(A_REVERSE);
+
+        // Password field
+        if (selection == 2)
+            attron(A_REVERSE);
+
+        mvprintw(8, 5, "Password: %-20s", censor.c_str());
+
+        if (selection == 2)
+            attroff(A_REVERSE);
+
+        mvprintw(10, 5, "Press ENTER to continue");
+
         refresh();
-        
-        mvgetnstr(7,20, account, 11);
-        mvgetnstr(8,20, password, 30);
-        account_id = account;
 
-        // input = getch();        
+        int input = getch();
 
+        switch (input) {
 
-        //Check that Account id has a length of 11
-        if(account_id.length() != 11){
-            std::strncpy(display_message,message.c_str(), sizeof(display_message)-1);
-            std::memset(account,0,sizeof(account));
-            account_id.clear();
-            continue;
+            case KEY_UP:
+                if (selection > 1)
+                    selection--;
+                break;
+
+            case KEY_DOWN:
+                if (selection < 2)
+                    selection++;
+                break;
+
+            case 10: // ENTER
+            case KEY_ENTER:
+                //check if Account exist
+                if (selection == 1) {
+                    if (account.length() != 11) {
+                        mvprintw(2, 5, "Account ID must be 11 characters");
+                        refresh();
+                        getch();
+                    }
+                    else {
+                        selection = 2;
+                    }
+                }
+                //Check if password match
+                else if (selection == 2) {
+                    if (password.empty()) {
+                        mvprintw(2, 5, "Password cannot be empty");
+                        refresh();
+                        getch();
+                    }
+                    else {
+                        ifexit = true;
+                    }
+                }
+                break;
+
+            case 27: // ESC
+                esc = true;
+                ifexit = true;
+                break;
+
+            case KEY_BACKSPACE:
+            case 127:
+            case 8:
+
+                if (selection == 1 && !account.empty())
+                    account.pop_back();
+
+                else if (selection == 2 && !password.empty()){
+                    password.pop_back();
+                    censor.pop_back();
+                }
+                break;
+
+            default:
+
+                if (input >= 32 && input <= 126) {
+
+                    if (selection == 1 && account.length() < 11)
+                        account += static_cast<char>(input);
+
+                    else if (selection == 2 && password.length() < 29){
+                        password += static_cast<char>(input);
+                        censor += '*';
+                    }
+                }
+
+                break;
         }
-        //include a else if to check with the records that we have that Account;
-        else{
-            ifexit = true;
-        }
-        // key = getch();
-        // if((key == '\n' || key == KEY_ENTER) && is_valid)  {
-        //     ifexit = true;
-        // }
     }
-    //at some point we should detect when user press esc in order to go back a menu 
-    return 0;
-}
 
+    endwin();
+
+    return esc;
+}
