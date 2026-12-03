@@ -113,31 +113,53 @@ int showStartingMenu()
 
     return choice;
 }
-
+//ExistingAccount(const std::vector<string> & accounts)
 void ExistingAccount(){
-    char account[11] = {};
-
-    clear();
-    //Password implement later
-
-    mvprintw(2,5, "EXISTING ACCOUNT LOGIN");
-
-    mvprintw(5,5, "Account: ");
-    echo();
-    mvgetnstr(5,15,account, 11);
-
-    mvprintw(7,5,"ENTER");
-
-    refresh();
-    getch();
-
-    clear();
-
-    mvprintw(5,5, "Account was entered");
-
-    refresh();
+    initscr();
     
-    getch();
+    char account[11] = {};
+    std::string account_id;
+    char display_message[30] = "";
+    std::string message = "Enter valid Account ID";
+    bool ifexit = false;
+    //int key;
+    
+    while(!ifexit){
+        clear();
+        mvprintw(0,5, "%s",display_message);
+        mvprintw(5,5,"LOGIN SCREEN");
+
+        mvprintw(7,5, "Account ID: ");
+        mvprintw(10,5, "Press Enter");
+        refresh();
+
+        mvgetnstr(7,20, account, 11);
+
+        account_id = account;
+
+        
+
+
+        //Check that Account id has a length of 11
+        if(account_id.length() != 11){
+            std::strncpy(display_message,message.c_str(), sizeof(display_message)-1);
+            std::memset(account,0,sizeof(account));
+            account_id.clear();
+            continue;
+        }
+        //include a else if to check with the records that we have that Account;
+        //
+        else{
+            ifexit = true;
+        }
+
+        // key = getch();
+        // if((key == '\n' || key == KEY_ENTER) && is_valid)  {
+        //     ifexit = true;
+        // }
+    }
     // Restore terminal
     endwin();
+
+    return;
 }
