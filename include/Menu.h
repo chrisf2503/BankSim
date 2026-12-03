@@ -5,5 +5,5 @@
 #include <cstring>
 
 int showStartingMenu();
-void ExistingAccount();
+int ExistingAccount();
 #endif

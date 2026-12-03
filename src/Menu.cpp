@@ -114,30 +114,35 @@ int showStartingMenu()
     return choice;
 }
 //ExistingAccount(const std::vector<string> & accounts)
-void ExistingAccount(){
+int ExistingAccount(){
     initscr();
-    
-    char account[11] = {};
+    //make account and password into pairs
+    char account[12] = {};
     std::string account_id;
     char display_message[30] = "";
+    char password[30] = "";
     std::string message = "Enter valid Account ID";
     bool ifexit = false;
+    // int input;
     //int key;
     
     while(!ifexit){
-        clear();
-        mvprintw(0,5, "%s",display_message);
-        mvprintw(5,5,"LOGIN SCREEN");
 
+        clear();
+        mvprintw(0,0, "EXIT");
+        mvprintw(2,5, "%s",display_message);
+        mvprintw(5,5,"LOGIN SCREEN");
+        //We want to be able to shift up and down so user can go back to account id 
         mvprintw(7,5, "Account ID: ");
+        mvprintw(8,5, "Password: ");
         mvprintw(10,5, "Press Enter");
         refresh();
-
+        
         mvgetnstr(7,20, account, 11);
-
+        mvgetnstr(8,20, password, 30);
         account_id = account;
 
-        
+        // input = getch();        
 
 
         //Check that Account id has a length of 11
@@ -148,18 +153,15 @@ void ExistingAccount(){
             continue;
         }
         //include a else if to check with the records that we have that Account;
-        //
         else{
             ifexit = true;
         }
-
         // key = getch();
         // if((key == '\n' || key == KEY_ENTER) && is_valid)  {
         //     ifexit = true;
         // }
     }
-    // Restore terminal
-    endwin();
-
-    return;
+    //at some point we should detect when user press esc in order to go back a menu 
+    return 0;
 }
+
