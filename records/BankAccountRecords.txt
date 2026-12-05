@@ -1,3 +1,3 @@
-Account_ID   |   BalanceInCent
+Customer_ID  |  Account_ID   |  Date_of_opening
 
-00000000000 20000
+212121234123    00000000000      2010-04-23

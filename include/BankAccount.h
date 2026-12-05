@@ -7,21 +7,24 @@
 
 class BankAccount {
 protected:
-    std::string accountNumber;
-    std::int64_t balanceCents;
+    const int accountNumber;
+    const std::string customerID;
+    const std::string date_opened;
 
 public:
     // Constructor
-    explicit BankAccount(const std::string& accountNumber);
-    explicit BankAccount(const std::string& accountNumber, int64_t balanceCents);
+    explicit BankAccount(const std::string & customerID);
+    BankAccount(const std::string & customerID, const int& accountNumber, const std::string date_opened);
+    
+    //Mutator
+    virtual bool deposite();
+    virtual bool withdraw();
+    
+    //Accessor
+    std::string get_customerID() const;
+    int get_accountID() const;
+    std::string get_openedDate() const;
 
-    // Banking operations
-    bool deposit(std::int64_t amountCents);
-    bool withdraw(std::int64_t amountCents);
-
-    // Getters
-    std::string getAccountNumber() const;
-    std::int64_t getBalanceCents() const;
 };
 
 #endif

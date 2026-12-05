@@ -18,8 +18,8 @@ int showStartingMenu()
     // Hide terminal cursor
     curs_set(0);
 
-    int selection = 0;
-    int choice = 0;
+    int && selection = 0;
+    int && choice = 0;
 
     MEVENT event;
 
@@ -54,7 +54,7 @@ int showStartingMenu()
 
         //Keyboard input sections
         // Capture user input
-        int input = getch();
+        int && input = getch();
 
         // Keyboard navigation
         if (input == KEY_UP)
@@ -121,13 +121,13 @@ int ExistingAccount() {
     noecho();
     curs_set(1);
 
-    int selection = 1;
+    int && selection = 1;
 
     std::string account;
     std::string password;
     std::string censor;
-    bool ifexit = false;
-    bool esc = false;
+    bool && ifexit = false;
+    bool && esc = false;
     while (!ifexit) {
 
         clear();
