@@ -6,25 +6,26 @@
 #include <string>
 
 class BankAccount {
-protected:
-    const int accountNumber;
+private:
+    uint32_t accountNumber;
     const std::string customerID;
-    const std::string date_opened;
+    std::string date_opened;
 
 public:
     // Constructor
     explicit BankAccount(const std::string & customerID);
-    BankAccount(const std::string & customerID, const int& accountNumber, const std::string date_opened);
+    BankAccount(const std::string & customerID, const uint32_t& accountNumber, const std::string date_opened);
     
-    //Mutator
-    virtual bool deposite();
-    virtual bool withdraw();
     
     //Accessor
     std::string get_customerID() const;
-    int get_accountID() const;
+    uint32_t get_accountID() const;
     std::string get_openedDate() const;
 
+    //Overrider
+    bool operator== (const BankAccount &comp) const;
+    bool operator<(const BankAccount &comp)const;
+    bool operator>(const BankAccount &comp) const;
 };
 
 #endif

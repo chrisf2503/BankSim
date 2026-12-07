@@ -157,47 +157,7 @@ Business logic should not parse CSV files directly.
 The first prototype may use simple in-memory objects. Persistence and
 transaction consistency will be added in later phases.
 
-## 7. Repository Layout
-
-``` text
-BankSimulator/
-├── include/
-│   ├── Bank.h
-│   ├── Customer.h
-│   ├── BankAccount.h
-│   ├── CheckingAccount.h
-│   ├── SavingsAccount.h
-│   ├── Transaction.h
-│   ├── Authentication.h
-│   └── AccountRepository.h
-├── src/
-│   ├── main.cpp
-│   ├── Bank.cpp
-│   ├── Customer.cpp
-│   ├── BankAccount.cpp
-│   ├── CheckingAccount.cpp
-│   ├── SavingsAccount.cpp
-│   ├── Transaction.cpp
-│   ├── Authentication.cpp
-│   └── CsvAccountRepository.cpp
-├── data/
-│   ├── customers.csv
-│   ├── accounts.csv
-│   └── transactions.csv
-├── tests/
-│   ├── BankAccountTests.cpp
-│   ├── TransactionTests.cpp
-│   └── BankTests.cpp
-├── CMakeLists.txt
-├── .gitignore
-├── README.md
-└── PROJECT_STRUCTURE.md
-```
-
-This is the intended structure, not a claim that every file is already
-implemented. Add files as their development phase begins.
-
-## 8. Build and Run
+## 7. Build and Run
 
 ### Prerequisites
 
