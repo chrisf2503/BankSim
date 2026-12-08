@@ -1,0 +1,32 @@
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
+
+#include "doctest.h"
+#include "../src/functions.cpp"
+#include <vector>
+#include <cmath>
+
+std::vector<int> listOfID = {324125325,324234554, 324958385, 324549394};
+
+TEST_CASE("Test if an Account_ID already exist"){
+    
+    CHECK(!if_exist(324234554, listOfID));
+    CHECK(if_exist(323432942, listOfID));
+
+}
+
+TEST_CASE("Testing if Generater works"){
+    int i = 5, first2Digits, remaining; 
+    bool between;
+    while(i > 0){
+        listOfID.push_back(genAccountID(listOfID));
+        i--;
+    }
+    for(int i = listOfID.size()-1; i <= 0; i--){
+        first2Digits = listOfID[i] % 10000000;
+        remaining = listOfID[i] / 10000000;
+        CHECK(first2Digits == 32);
+        between = remaining >= 1111111 && remaining <= 9999999;
+        CHECK(between);
+    }
+}
+
