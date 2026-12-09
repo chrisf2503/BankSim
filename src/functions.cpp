@@ -26,7 +26,7 @@ uint32_t genAccountID(const uint8_t header, const std::vector<int> & accountIDLi
     std::uniform_int_distribution<int> suffix(1111111, 9999999);
     int id;
     while(true){
-        id = 32 * pow(10,7) +suffix(rng);
+        id = header * pow(10,7) +suffix(rng);
         if(!if_exist(id,accountIDList)){
             continue; 
         }
