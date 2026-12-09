@@ -21,7 +21,7 @@ uint32_t genAccountID(const std::vector<int> & accountIDList){
 //genAccontID(14, {CustomerList}) -> ID for customer
 //therefore we dont need to make a specifc function for evrything s
 //Since we only need a finite amount of number to create specific ID
-uint32_t genAccountID(const uint8_t header, const std::vector<int> & accountIDList){
+uint32_t generateID(const uint8_t header, const std::vector<int> & accountIDList){
     static std::mt19937 rng{std::random_device{}()};
     std::uniform_int_distribution<int> suffix(1111111, 9999999);
     int id;
