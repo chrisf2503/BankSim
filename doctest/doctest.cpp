@@ -3,7 +3,6 @@
 #include "doctest.h"
 #include "../src/functions.cpp"
 #include <vector>
-#include <cmath>
 
 std::vector<int> listOfID = {324125325,324234554, 324958385, 324549394};
 
