@@ -29,6 +29,15 @@ class Customer{
         std::string getFullname() const;
         std::string getPassword() const; //password should be encrypted by then
         std::string getEmail() const;
+        //Operator Overrider
+        bool operator== (const Customer &comp) const;
 
 }
+template<>
+//this gives the object a hash_value
+struct std::hash<Customer> {
+    std::size_t operator()(const Customer& cust) const {
+        return std::hash<uint32_t>{}(cust.customer_id);
+    }
+};
 #endif CUST
