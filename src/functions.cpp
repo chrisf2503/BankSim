@@ -1,5 +1,8 @@
 #include <random> 
 #include <vector>
+#include <cmath>
+#include <string>
+#include <cstdint>
 bool if_exist(const uint32_t &id, const std::vector<int> & accountIDList);
 
 uint32_t genAccountID(const std::vector<int> & accountIDList){
@@ -42,4 +45,23 @@ bool if_exist(const uint32_t &id, const std::vector<int> & accountIDList){
     }
     return true;
     
+}
+std::string encryptPassword(const std::string &password)  {
+    uint total = 0;
+    for(char c : password){
+        total += c;
+    }
+    int number = std::floor(128/password.length());
+    uint n = total % number;
+    std::string encrypted = "";
+    for(char c : password){
+        if( c * n > 127){
+            encrypted += static_cast<char>(( c * n )+ 32 % 128);
+        }else {
+            encrypted += static_cast<char>(c * n );
+        }
+
+    }
+       
+    return encrypted;
 }
