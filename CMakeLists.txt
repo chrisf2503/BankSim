@@ -26,7 +26,7 @@ add_executable(BankSimulator
     # Banking classes
     src/BankAccount.cpp
     src/CheckingAccount.cpp
-
+    src/Customer.cpp
     # User interface
     src/Menu.cpp
 )
