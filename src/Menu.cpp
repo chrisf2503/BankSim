@@ -236,3 +236,7 @@ int ExistingAccount() {
 
     return esc;
 }
+int CreatingAccount(){
+    
+    return 1;
+}

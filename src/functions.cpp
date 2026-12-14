@@ -46,6 +46,8 @@ bool if_exist(const uint32_t &id, const std::vector<int> & accountIDList){
     return true;
     
 }
+
+//This is just for starter but think about a clever one later
 std::string encryptPassword(const std::string &password)  {
     uint total = 0;
     for(char c : password){
@@ -56,7 +58,7 @@ std::string encryptPassword(const std::string &password)  {
     std::string encrypted = "";
     for(char c : password){
         if( c * n > 127){
-            encrypted += static_cast<char>(( c * n )+ 32 % 128);
+            encrypted += static_cast<char>(((c * n) + 32) % 128);        
         }else {
             encrypted += static_cast<char>(c * n );
         }

@@ -57,4 +57,10 @@ TEST_CASE("Generate ID"){
         CHECK(between);
     }
 }
+TEST_CASE("Encrypt password"){
+    std::string samp1 = " aA ";
+    std::string out = encryptPassword(samp1);
+    CHECK(samp1 != out);
+    CHECK(samp1.length() == out.length());
+}
 

@@ -6,4 +6,5 @@
 
 int showStartingMenu();
 int ExistingAccount();
+int CreatingAccount();
 #endif
