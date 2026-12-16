@@ -1,6 +1,7 @@
+#include <algorithm>
 #include <ncurses.h>
 #include "Menu.h"
-
+#include "functions.cpp"
 int showStartingMenu()
 {
     // Initialize ncurses
@@ -195,6 +196,7 @@ int ExistingAccount() {
                         ifexit = true;
                     }
                 }
+                //Check if the user is valid here
                 break;
 
             case 27: // ESC
@@ -236,7 +238,52 @@ int ExistingAccount() {
 
     return esc;
 }
-int CreatingAccount(){
+int CreatingAccount()
+{
+    initscr();
+    keypad(stdscr, TRUE);
+    noecho();
+    curs_set(1);
+
+    int && selection = 1;
+
+    std::string email, password, fullname, retyped;
+
+    bool && ifexit = false;
+    bool && esc = false;
+
+    while(!ifexit){
+        clear();
+        mvprintw(0, 0, "Press ESC to exit");
+        mvprintw(5, 5, "CREATE AN ACCOUNT SCREEN");
+        mvprintw(7,5, "Full name: ", fullname.c_str());
+        //email must have a @ and a . {net, com, gov, etc}
+        mvprintw(9,5, "Email: ", email.c_str());
+        //password has to be more than a length of 5 and must have the following:
+        // at least one upper case, one lower case, one number and special character
+        mvprintw(11,5, "Password: ", password.c_str());
+
+        mvprintw(13,5, "Retype Password:", retyped.c_str() );
+        
+        refresh();
+
+        int input = getch();
+        
+        switch (input)
+        {
+        case 27:
+            ifexit = true;
+            esc = true;
+            break;
+        
+        default:
+            break;
+        }
+        
+    }
+
+    endwin();
+
+    return esc;
     
-    return 1;
 }

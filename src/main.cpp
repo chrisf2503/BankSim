@@ -27,7 +27,7 @@ int main() {
         switch (selection)
         {
             case 1:
-                std::cout << "Creating new account...\n";
+                CreatingAccount();
                 //Here we want to make a new Account with a unique acount number(non-exisiting account ID) and with a balance of $0.00
                 break;
 

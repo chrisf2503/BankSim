@@ -38,8 +38,8 @@ uint32_t generateID(const uint8_t header, const std::vector<int> & accountIDList
     return id;
 }
 bool if_exist(const uint32_t &id, const std::vector<int> & accountIDList){
-    for(int i = 0; i < accountIDList.size(); i++){
-        if(accountIDList[i] == id){
+    for(size_t i = 0; i < accountIDList.size(); i++){
+        if(static_cast<uint32_t>(accountIDList[i]) == id){
             return false;
         }
     }
