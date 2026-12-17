@@ -245,39 +245,100 @@ int CreatingAccount()
     noecho();
     curs_set(1);
 
-    int && selection = 1;
+    int && section = 1;
 
     std::string email, password, fullname, retyped;
 
     bool && ifexit = false;
     bool && esc = false;
-
     while(!ifexit){
         clear();
         mvprintw(0, 0, "Press ESC to exit");
         mvprintw(5, 5, "CREATE AN ACCOUNT SCREEN");
-        mvprintw(7,5, "Full name: ", fullname.c_str());
+
+        const std::string password_mask(password.size(), '*');
+        const std::string retyped_mask(retyped.size(), '*');
+
+        if(section == 1)
+            attron(A_REVERSE);
+        mvprintw(7, 5, "Full name: %-40s", fullname.c_str());
+        if(section == 1)
+            attroff(A_REVERSE);
         //email must have a @ and a . {net, com, gov, etc}
-        mvprintw(9,5, "Email: ", email.c_str());
+        if(section == 2)
+            attron(A_REVERSE);
+        mvprintw(9, 5, "Email: %-40s", email.c_str());
+        if(section == 2)
+            attroff(A_REVERSE);
         //password has to be more than a length of 5 and must have the following:
         // at least one upper case, one lower case, one number and special character
-        mvprintw(11,5, "Password: ", password.c_str());
-
-        mvprintw(13,5, "Retype Password:", retyped.c_str() );
+        if(section == 3)
+            attron(A_REVERSE);
+        mvprintw(11, 5, "Password: %-40s", password_mask.c_str());
+        if(section == 3)
+            attroff(A_REVERSE);
+        if(section == 4)
+            attron(A_REVERSE);
+        mvprintw(13, 5, "Retype Password: %-40s", retyped_mask.c_str());
+        if(section == 4)
+            attroff(A_REVERSE);
         
         refresh();
 
         int input = getch();
         
-        switch (input)
-        {
-        case 27:
-            ifexit = true;
-            esc = true;
-            break;
-        
-        default:
-            break;
+        switch (input){
+            case KEY_UP:
+                if (section > 1)
+                    section--;
+                break;
+
+            case KEY_DOWN:
+                if (section < 4)
+                    section++;
+                break;
+            case 27:
+                ifexit = true;
+                esc = true;
+                break;
+            case 10: // ENTER
+            case KEY_ENTER:
+                //Handle test cases for each section                           
+                break;
+            case KEY_BACKSPACE:
+            case 127:
+            case 8:
+
+                if (section == 1 && !fullname.empty())
+                    fullname.pop_back();
+
+                else if (section == 2 && !email.empty()){
+                    email.pop_back();
+                }
+                else if (section == 3 && !password.empty()){
+                    password.pop_back();
+                }
+                else if (section == 4 && !retyped.empty()){
+                    retyped.pop_back();
+                }
+                break;
+            default:
+                if (input >= 32 && input <= 126) {
+
+                    if (section == 1 && fullname.length() < 40)
+                        fullname += static_cast<char>(input);
+
+                    else if (section == 2 && email.length() < 40){
+                        email += static_cast<char>(input);
+                    }
+                    else if (section == 3 && password.length() < 40){
+                        password += static_cast<char>(input);
+                    }
+                    else if (section == 4 && retyped.length() < 40){
+                        retyped += static_cast<char>(input);
+                    }
+                }
+                break;
         }
         
     }
