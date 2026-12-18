@@ -2,6 +2,7 @@
 #include <vector>
 #include <cmath>
 #include <string>
+#include <regex>
 #include <cstdint>
 bool if_exist(const uint32_t &id, const std::vector<int> & accountIDList);
 
@@ -66,4 +67,21 @@ std::string encryptPassword(const std::string &password)  {
     }
        
     return encrypted;
+}
+//"local@subdomain.TLD"
+//To be implemented 
+bool validLocal(const std::string & local);
+bool validSubdomain(const std::string & subdomain);
+bool validTLD(const std::string & TLD);
+//To be implemented
+bool isEmailValid(const std::string & email){
+    //Need to check valid local, subdomai, TLD
+    return true;
+}
+bool isPasswordValid(const std::string & password){
+    return password.length() >=9 &&
+    std::regex_search(password, std::regex("[a-z]")) &&
+    std::regex_search(password, std::regex("[A-Z]")) &&
+    std::regex_search(password, std::regex("[0-9]")) &&
+    std::regex_search(password, std::regex("[[:punct:]]"));
 }

@@ -270,7 +270,7 @@ int CreatingAccount()
         mvprintw(9, 5, "Email: %-40s", email.c_str());
         if(section == 2)
             attroff(A_REVERSE);
-        //password has to be more than a length of 5 and must have the following:
+        //password has to be more than a length of 9 and must have the following:
         // at least one upper case, one lower case, one number and special character
         if(section == 3)
             attron(A_REVERSE);
