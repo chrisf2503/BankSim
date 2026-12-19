@@ -64,28 +64,49 @@ TEST_CASE("Encrypt password"){
     CHECK(samp1.length() == out.length());
 }
 
-TEST_CASE("Valid Emails"){
-    std::vector<std::string> emails = {
-    "john.doe@example.com",
-    "john123@example.org",
-    "john_doe@example.net",
-    "john+work@example.com",
-    "john@sub.example.com",
-    "johndoe.example.com",
-    "john@@example.com",
-    "@example.com",
-    "john doe@example.com",
-    "john..doe@example.com"};
-    std::vector<bool> expected = {
-    true,
-    true,
-    true,
-    true,
-    true,
-    false,
-    false,
-    false,
-    false,
-    false};
+TEST_CASE("Valid Locals"){
+    std::vector<std::string> validLocals = {
+    "john",
+    "john123",
+    "john.doe",
+    "john.doe.smith",
+    "john+work",
+    "john_doe",
+    "john-doe",
+    "123456",
+    "!#$%&'*+-/=?^_",
+    "j.o.h.n",
+    "JOHN",
+    "john~doe",
+    "john{doe}",
+    "john`doe",
+    "john!doe"
+    };
+    std::vector<std::string> invalidLocals = {
+    ".john",
+    "john.",
+    "john..doe",
+    "john doe",
+    "john@doe",
+    "john(doe)",
+    "john[doe]",
+    "john\\doe",
+    "john,doe",
+    "",
+    "john<doe>",
+    "john:doe",
+    "john;doe",
+    "john\"doe",
+    "john\t doe"
+    };
+    for (const auto& local : validLocals) {
+        CAPTURE(local);
+        CHECK(validLocal(local) == true);
+    }
+
+    for (const auto& local : invalidLocals) {
+        CAPTURE(local);
+        CHECK(validLocal(local) == false);
+    }
 }
 

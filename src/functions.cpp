@@ -70,7 +70,14 @@ std::string encryptPassword(const std::string &password)  {
 }
 //"local@subdomain.TLD"
 //To be implemented 
-bool validLocal(const std::string & local);
+bool validLocal(const std::string& local) {
+    std::regex pattern(R"([()<>\[\]:;@\\,"\s])");
+    return !(
+        std::regex_search(local, pattern) || local.length() < 1 ||
+        local.length() > 64 ||
+        std::regex_search(local, std::regex(R"(^\.|\.\.|\.$)"))
+    );
+}
 bool validSubdomain(const std::string & subdomain);
 bool validTLD(const std::string & TLD);
 //To be implemented
