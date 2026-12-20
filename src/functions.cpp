@@ -69,28 +69,47 @@ std::string encryptPassword(const std::string &password)  {
     return encrypted;
 }
 //"local@subdomain.TLD"
-//To be implemented 
 bool validLocal(const std::string& local) {
-    std::regex pattern(R"([()<>\[\]:;@\\,"\s])");
+    std::regex pattern(R"([^a-zA-Z0-9!#$%&'*+/=?^_`{|}~.-])");
     return !(
-        std::regex_search(local, pattern) || local.length() < 1 ||
+        std::regex_search(local, pattern) ||
+        local.length() < 1 ||
         local.length() > 64 ||
         std::regex_search(local, std::regex(R"(^\.|\.\.|\.$)"))
     );
 }
+
 bool validSubdomain(const std::string & subdomain){
-    std::regex pattern(R"([!@#$%^&*()+=_\s\/?<>:;])");
+    std::regex pattern(R"([^a-zA-Z0-9.-])");
     return !(
-        std::regex_search(subdomain, pattern) || subdomain.length() < 1 ||
-        subdomain.length() > 63 ||
+        std::regex_search(subdomain, pattern) ||
+        subdomain.length() < 1 ||
+        std::regex_search(subdomain, std::regex(R"([^.]{64,})")) ||
         std::regex_search(subdomain, std::regex(R"(^\-|\-$|^\.|\.\.|\.$|-\.|\.-)"))
     );
 }
-bool validTLD(const std::string & TLD);
-//To be implemented
+
+bool validTLD(const std::string & TLD){
+    return std::regex_match(TLD, std::regex(R"([a-zA-Z]{3})"));
+}
+
 bool isEmailValid(const std::string & email){
-    //Need to check valid local, subdomai, TLD
-    return true;
+    size_t at = email.find('@');
+    size_t dot = email.rfind('.');
+    if(
+        at == std::string::npos ||
+        email.find('@', at + 1) != std::string::npos ||
+        dot == std::string::npos ||
+        dot <= at ||
+        email.length() > 254
+    ){
+        return false;
+    }
+    return (
+        validLocal(email.substr(0, at)) &&
+        validSubdomain(email.substr(at + 1, dot - at - 1)) &&
+        validTLD(email.substr(dot + 1))
+    );
 }
 bool isPasswordValid(const std::string & password){
     return password.length() >=9 &&
