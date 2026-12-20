@@ -78,7 +78,14 @@ bool validLocal(const std::string& local) {
         std::regex_search(local, std::regex(R"(^\.|\.\.|\.$)"))
     );
 }
-bool validSubdomain(const std::string & subdomain);
+bool validSubdomain(const std::string & subdomain){
+    std::regex pattern(R"([!@#$%^&*()+=_\s\/?<>:;])");
+    return !(
+        std::regex_search(subdomain, pattern) || subdomain.length() < 1 ||
+        subdomain.length() > 63 ||
+        std::regex_search(subdomain, std::regex(R"(^\-|\-$|^\.|\.\.|\.$|-\.|\.-)"))
+    );
+}
 bool validTLD(const std::string & TLD);
 //To be implemented
 bool isEmailValid(const std::string & email){

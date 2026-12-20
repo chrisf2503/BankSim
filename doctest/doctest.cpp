@@ -110,3 +110,63 @@ TEST_CASE("Valid Locals"){
     }
 }
 
+TEST_CASE("Test Subdomain"){
+    std::vector<std::string> subdomains = {
+        "mail",                  // 1
+        "Mail",                  // 2
+        "mail123",               // 3
+        "123",                   // 4
+        "my-mail",               // 5
+        "mail--server",          // 6
+        "mail.support",          // 7
+        "mail.support.us",       // 8
+        "a",                     // 9
+        "123-mail",              // 10
+        "MAIL-SERVER",           // 11
+        std::string(63, 'a'),    // 12
+        "-mail",                 // 13
+        "mail-",                 // 14
+        ".mail",                 // 15
+        "mail.",                 // 16
+        "mail..server",          // 17
+        "mail.-server",          // 18
+        "mail-.server",          // 19
+        "mail_server",           // 20
+        "mail server",           // 21
+        "mail@server",           // 22
+        "mail/server",           // 23
+        "",                      // 24
+        std::string(64, 'a')     // 25
+    };
+    std::vector<bool> expected = {
+        true,     // 1
+        true,     // 2
+        true,     // 3
+        true,     // 4
+        true,     // 5
+        true,     // 6
+        true,     // 7
+        true,     // 8
+        true,     // 9
+        true,     // 10
+        true,     // 11
+        true,     // 12
+        false,    // 13
+        false,    // 14
+        false,    // 15
+        false,    // 16
+        false,    // 17
+        false,    // 18
+        false,    // 19
+        false,    // 20
+        false,    // 21
+        false,    // 22
+        false,    // 23
+        false,    // 24
+        false     // 25
+    };
+    for(int i = 0; i < expected.size(); i++){
+        CAPTURE(subdomains[i]);
+        CHECK(validSubdomain(subdomains[i]) == expected[i]);
+    }
+}
